@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contactez MBAKOP RACHIDA pour des cours, du coaching ou des opportunités professionnelles en CDD et CDI.">
+  <title>Me contacter | MBAKOP RACHIDA</title>
+
+  <style>
+    :root {
+      --primary: #2457a6;
+      --primary-dark: #193f7c;
+      --background: #f4f6fa;
+      --surface: #ffffff;
+      --text: #202938;
+      --muted: #687386;
+      --border: #dce2eb;
+      --success-bg: #e8f7ed;
+      --success-text: #176438;
+      --error-bg: #fff0ef;
+      --error-text: #a52c27;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 25px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .hero {
+      margin-bottom: 30px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 25px rgba(30, 50, 80, 0.04);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin-bottom: 18px;
+    }
+
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      list-style: none;
+    }
+
+    .skills-list li {
+      padding: 13px 15px;
+      background: #f3f6fc;
+      border: 1px solid #e6ebf4;
+      border-radius: 9px;
+      font-size: 0.95rem;
+    }
+
+    .skills-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+      margin-right: 9px;
+    }
+
+    .form-intro {
+      color: var(--muted);
+      margin-top: -8px;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 650;
+      font-size: 0.94rem;
+    }
+
+    .required {
+      color: #c03935;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.96rem;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(36, 87, 166, 0.12);
+    }
+
+    textarea {
+      min-height: 155px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 14px 22px;
+      border: none;
+      border-radius: 9px;
+      background: var(--primary);
+      color: white;
+      font: inherit;
+      font-weight: 650;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .submit-button:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+
+    .submit-button:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    #resultat {
+      display: none;
+      margin-top: 22px;
+      padding: 17px 19px;
+      border-radius: 9px;
+      overflow-wrap: anywhere;
+    }
+
+    #resultat.succes {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #b9e5c7;
+    }
+
+    #resultat.erreur {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid #f1c6c3;
+    }
+
+    #resultat p + p {
+      margin-top: 7px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 10px 0;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 25px 14px;
+      }
+
+      .card {
+        padding: 21px 17px;
+      }
+
+      .skills-list,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <!-- Présentation -->
+    <header class="hero">
+      <a href="./index.html" class="back-link">
+        ← Retour à l'accueil du portfolio
+      </a>
+
+      <h1>Me contacter</h1>
+
+      <p>
+        Vous souhaitez apprendre, développer vos compétences ou échanger
+        autour d'un projet professionnel ?
+        Je propose des cours et des séances de coaching.
+        Je suis également ouverte aux opportunités de recrutement
+        en CDD ou CDI. N'hésitez pas à me contacter à l'aide
+        du formulaire ci-dessous.
+      </p>
+    </header>
+
+    <!-- Compétences -->
+    <section class="card" aria-labelledby="competences-title">
+      <h2 class="section-title" id="competences-title">
+        Mes thèmes et compétences
+      </h2>
+
+      <ul class="skills-list">
+        <li>Excel : tableaux croisés dynamiques et formules</li>
+        <li>Marketing digital</li>
+        <li>Prise de parole en public et aisance à l'oral</li>
+        <li>Création de sites web</li>
+        <li>Préparation aux entretiens de stage</li>
+      </ul>
+    </section>
+
+    <!-- Formulaire de contact -->
+    <section class="card" aria-labelledby="contact-title">
+      <h2 class="section-title" id="contact-title">
+        Envoyez-moi un message
+      </h2>
+
+      <p class="form-intro">
+        Les champs marqués d'un astérisque (*) sont obligatoires.
+        Merci pour votre prise de contact.
+      </p>
+
+      <form id="contactForm">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="nom">
+              Nom complet <span class="required">*</span>
+            </label>
+
+            <input
+              type="text"
+              id="nom"
+              name="nom"
+              minlength="2"
+              maxlength="80"
+              placeholder="Votre nom et prénom"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="email">
+              Adresse e-mail <span class="required">*</span>
+            </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="votre@email.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="field full">
+            <label for="organisation">
+              Organisation / Entreprise
+            </label>
+
+            <input
+              type="text"
+              id="organisation"
+              name="organisation"
+              maxlength="120"
+              placeholder="Nom de votre entreprise (facultatif)"
+              autocomplete="organization"
+            >
+          </div>
+
+          <div class="field full">
+            <label for="message">
+              Votre message <span class="required">*</span>
+            </label>
+
+            <textarea
+              id="message"
+              name="message"
+              minlength="10"
+              maxlength="1500"
+              placeholder="Présentez votre demande, votre projet ou votre proposition..."
+              required
+            ></textarea>
+
+            <span class="hint">
+              Entre 10 et 1500 caractères.
+            </span>
+          </div>
+
+          <div class="field">
+            <label for="date_souhaitee">
+              Date souhaitée
+            </label>
+
+            <input
+              type="date"
+              id="date_souhaitee"
+              name="date_souhaitee"
+            >
+
+            <span class="hint">
+              Le créneau sert uniquement pour une demande de coaching.
+            </span>
+          </div>
+
+          <div class="field">
+            <label for="heure_souhaitee">
+              Heure souhaitée
+            </label>
+
+            <select id="heure_souhaitee" name="heure_souhaitee">
+              <option value="">Aucune préférence</option>
+              <option value="09:00">09:00</option>
+              <option value="12:30">12:30</option>
+              <option value="17:00">17:00</option>
+              <option value="18:00">18:00</option>
+            </select>
+          </div>
+
+        </div>
+
+        <button
+          type="submit"
+          id="submitButton"
+          class="submit-button"
+        >
+          Envoyer mon message
+        </button>
+
+      </form>
+
+      <!-- Zone de réponse -->
+      <div id="resultat" role="status" aria-live="polite"></div>
+
+    </section>
+
+    <footer class="footer">
+      <p>Merci pour votre intérêt et à bientôt !</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // URL de production du Webhook n8n.
+    const WEBHOOK_URL =
+      "https://rachida12.app.n8n.cloud/webhook/contact-portfolio";
+
+    const form = document.getElementById("contactForm");
+    const submitButton = document.getElementById("submitButton");
+    const resultat = document.getElementById("resultat");
+    const dateInput = document.getElementById("date_souhaitee");
+
+    // Récupérer la date du jour au format AAAA-MM-JJ.
+    function getDateLocale() {
+      const maintenant = new Date();
+      const annee = maintenant.getFullYear();
+      const mois = String(maintenant.getMonth() + 1).padStart(2, "0");
+      const jour = String(maintenant.getDate()).padStart(2, "0");
+
+      return `${annee}-${mois}-${jour}`;
+    }
+
+    // Empêcher de choisir une date passée.
+    function actualiserDateMinimale() {
+      dateInput.min = getDateLocale();
+    }
+
+    actualiserDateMinimale();
+
+    // Afficher les réponses de n8n de façon sécurisée.
+    function afficherMessage(type, message, reference) {
+      resultat.textContent = "";
+      resultat.className = type;
+
+      const paragraphe = document.createElement("p");
+      paragraphe.textContent = message;
+      resultat.appendChild(paragraphe);
+
+      if (reference) {
+        const ligneReference = document.createElement("p");
+        ligneReference.textContent = "Référence : " + reference;
+        resultat.appendChild(ligneReference);
+      }
+    }
+
+    // Envoyer le formulaire au Webhook.
+    form.addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      if (dateInput.value && dateInput.value < getDateLocale()) {
+        dateInput.setCustomValidity(
+          "Veuillez sélectionner aujourd'hui ou une date ultérieure."
+        );
+        dateInput.reportValidity();
+        return;
+      }
+
+      dateInput.setCustomValidity("");
+
+      resultat.textContent = "";
+      resultat.className = "";
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Envoi en cours...";
+
+      // Préparer les six champs au format attendu par n8n.
+      const donnees = new URLSearchParams(new FormData(form));
+
+      try {
+
+        // Envoi HTTP POST vers le Webhook.
+        const response = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          body: donnees
+        });
+
+        let data = null;
+
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+
+        // Réponse positive : HTTP 200.
+        if (
+          response.status === 200 &&
+          data &&
+          data.ok === true &&
+          typeof data.message === "string" &&
+          typeof data.reference === "string" &&
+          /^PF-[A-Za-z0-9-]+$/.test(data.reference)
+        ) {
+
+          afficherMessage(
+            "succes",
+            data.message,
+            data.reference
+          );
+
+          form.reset();
+          actualiserDateMinimale();
+
+        }
+
+        // Réponse négative : HTTP 400.
+        else if (response.status === 400) {
+
+          const messageErreur =
+            data && typeof data.message === "string"
+              ? data.message
+              : "Votre demande contient des informations invalides.";
+
+          afficherMessage("erreur", messageErreur);
+
+        }
+
+        // Autres erreurs.
+        else {
+
+          const messageEchec =
+            data && typeof data.message === "string"
+              ? data.message
+              : "Une erreur est survenue lors de l'envoi. Veuillez réessayer.";
+
+          afficherMessage("erreur", messageEchec);
+
+        }
+
+      } catch (error) {
+
+        // Erreur de connexion ou Webhook indisponible.
+        afficherMessage(
+          "erreur",
+          "Impossible de contacter le serveur. Vérifiez votre connexion ou réessayez ultérieurement."
+        );
+
+      } finally {
+
+        // Réactiver le bouton après l'envoi.
+        submitButton.disabled = false;
+        submitButton.textContent = "Envoyer mon message";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
